@@ -1,14 +1,2 @@
-﻿      - name: Update version
-        run: |
-          # Lê a versão atual
-          version=$(cat version.txt)
-          echo "Current version: $version"
-          
-          # Incrementa o patch (v0.0.1 -> v0.0.2)
-          IFS='.' read -r major minor patch <<< "${version#v}"
-          patch=$((patch + 1))
-          new_version="v$major.$minor.$patch"
-          echo "New version: $new_version"
-
-          # Salva no arquivo
-          echo $new_version > version.txt
+﻿permissions:
+  contents: write
