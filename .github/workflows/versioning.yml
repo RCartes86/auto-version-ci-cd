@@ -1,3 +1,21 @@
-git add .github/workflows/versioning.yml
-git commit -m "Add GitHub Actions workflow for auto versioning"
-git push origin main
+name: Auto Versioning
+
+# Quando o workflow será executado
+on:
+  push:
+    branches:
+      - main   # Ou a branch que você deseja monitorar
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Puxar o código do repositório
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Configure Git
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
